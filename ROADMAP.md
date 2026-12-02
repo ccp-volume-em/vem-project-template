@@ -22,7 +22,9 @@ What's left to do, most important first. Finished work moves to
       opening a project, and simplify further.
 - [ ] Try `quick-script` and `find-existing-tools` with a tester: a
       one-off script from the template's GitHub page in a browser-based
-      assistant, and a search for a task with known tools (e.g. 3D object
+      assistant, and with the web-chat prompt
+      (`.agents/skills/quick-script/web-chat-prompt.md`) in a chat that
+      can't read GitHub, and a search for a task with known tools (e.g. 3D object
       volumes, which MorphoLibJ covers)
       ([#35](https://github.com/ccp-volume-em/vem-project-template/pull/35)).
 

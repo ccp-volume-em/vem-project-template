@@ -23,6 +23,14 @@ Development (tests, CI and developer docs).
   repository to set up. It reminds the user that a full repository is more
   sustainable once a script grows, is shared, or its results are published
   ([#35](https://github.com/ccp-volume-em/vem-project-template/pull/35)).
+- A short prompt to paste into a chat assistant in a web browser, which
+  can't read GitHub, for one standalone Fiji (ImageJ macro or Groovy) or
+  Python script that follows the same good practice as `quick-script`. It
+  asks the user to choose the Fiji language when they haven't said, and
+  lists where to learn more: the CCP-volumeEM guide, Fiji and Python
+  scripting docs, OME-Zarr, image-analysis reporting checklists and the
+  image.sc forum
+  (`.agents/skills/quick-script/web-chat-prompt.md`, linked from the README).
 
 ### Changed
 
