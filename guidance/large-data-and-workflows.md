@@ -37,8 +37,16 @@ package with a napari plugin, notebooks, a CLI and containers.
 
 - Compute several complementary metrics to judge results rather than relying
   on one. For registration: NCC (intensity correlation), SSIM (local
-  structure) and ONMI (shared information, robust across modalities).
-- Save the metrics alongside the results.
+  structure) and ONMI (shared information, robust across modalities), each
+  with a stated range, plus the method's own quality score (e.g. the match
+  rate for feature-based methods).
+- Measure each registered pair over its overlap only, after registration.
+- Report residuals too: how far each pair's own registration disagrees with
+  the global solution, in physical units. A large residual usually marks a
+  failed registration; list them largest first.
+- Log the time and memory of each step.
+- Save the metrics alongside the results in a table (e.g. `metrics.csv`,
+  `residuals.csv`).
 
 ## Resumable workflows
 

@@ -47,6 +47,15 @@ Development (tests, CI and developer docs).
   Groovy is still used when asked for, or when the job needs it
   ([#37](https://github.com/ccp-volume-em/vem-project-template/pull/37)).
 
+### Development
+
+- `guidance/` updated to the CCP-volumeEM guide of 2026-11-26: the
+  large-data page now also recommends reporting each registration's own
+  quality score and its residuals against the global solution, measuring
+  metrics over the overlap only, logging time and memory per step, and
+  saving metrics as tables
+  ([#38](https://github.com/ccp-volume-em/vem-project-template/issues/38)).
+
 ## [0.2.0] - 2026-10-30
 
 Projects start smaller: optional parts are left out unless needed, and setup
