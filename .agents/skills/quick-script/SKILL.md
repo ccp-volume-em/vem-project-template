@@ -17,6 +17,10 @@ read them from the same place you read this file (e.g.
 `https://github.com/ccp-volume-em/vem-project-template`). Don't create or
 change anything in the template itself.
 
+For chat assistants that can't read GitHub, [`web-chat-prompt.md`](web-chat-prompt.md)
+is a short version of this skill to paste into the chat. When you change
+this skill, change that prompt to match.
+
 If the user is already working in a project made from the template, this
 skill isn't needed: write the code in the project as usual (for Fiji, with
 the `new-fiji-script` skill).
