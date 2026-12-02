@@ -2,12 +2,12 @@
   "repository": "ccp-volume-em/guide",
   "branch": "main",
   "site": "https://ccp-volume-em.github.io/guide/",
-  "commit": "cf4d1e9ff82a03cb52bb9ad5d1933a50fb021942",
-  "commit_date": "2026-10-25",
-  "last_checked": "2026-10-29",
+  "commit": "e8847695e7cf5283010721f1476946ee899b583d",
+  "commit_date": "2026-11-26",
+  "last_checked": "2026-12-02",
   "pages": {
     "docs/container_testing.md": {
-      "sha": "51cd60585f0fab0d60e0b031a612ad3d4ed19ae8",
+      "sha": "f993ece3e1332cf0e381d16423f9cf60bff4838e",
       "used_in": ["guidance/testing.md", "guidance/containers.md"]
     },
     "docs/fair.md": {
@@ -15,15 +15,15 @@
       "used_in": ["guidance/fair-data.md"]
     },
     "docs/green.md": {
-      "sha": "48234c5c2502017a41f3fc2dd0fbef867ae0e601",
+      "sha": "7c395e95f6fb1bfb48ac48b125a795828c1402aa",
       "used_in": ["guidance/green-computing.md"]
     },
     "docs/index.md": {
-      "sha": "f05e9631a0b6ace94d4b65a7b7bfbf09bc0c6276",
+      "sha": "619566c1cae81092d427941ab2dc56677ccf98d5",
       "used_in": []
     },
     "docs/muvis-align.md": {
-      "sha": "033929451bd4e29d5f2680f02e6ca352e507eb20",
+      "sha": "ba32d0ca1e66046ac876582e158edab8b5f37437",
       "used_in": ["guidance/large-data-and-workflows.md", "guidance/ome-zarr.md"]
     },
     "docs/ngff.md": {
@@ -31,7 +31,7 @@
       "used_in": ["guidance/ome-zarr.md"]
     },
     "docs/plugin_testing.md": {
-      "sha": "e511c4f5b6cddcffef556572445e7bfa2391582e",
+      "sha": "30bf9bfec8216cc8bb0430335f0ac3c260171c8d",
       "used_in": ["guidance/testing.md", "guidance/napari-plugins.md"]
     },
     "docs/plugins.md": {
