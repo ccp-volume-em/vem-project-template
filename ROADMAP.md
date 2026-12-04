@@ -45,7 +45,8 @@ What's left to do, most important first. Finished work moves to
       (n5-zarr 1.5.1, in Fiji 2.16.0) can't open. Check whether a newer
       Fiji can; if not, consider also writing a 0.4 copy so Fiji users can
       try OME-Zarr. Also check the importer reads Blosc-compressed Zarr on
-      Apple silicon (Fiji warns the Blosc codec "could not be registered").
+      Apple silicon (Fiji warns the Blosc codec "could not be registered")
+      ([#41](https://github.com/ccp-volume-em/vem-project-template/pull/41)).
 - [ ] Run the Fiji script tests in CI (e.g. a job that downloads Fiji):
       GitHub Actions skips them today, so they only run locally
       ([#4](https://github.com/ccp-volume-em/vem-project-template/pull/4)).

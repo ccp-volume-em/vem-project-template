@@ -49,7 +49,8 @@ Development (tests, CI and developer docs).
 - The `quick-script` skill and web-chat prompt read OME-Zarr in an ImageJ
   macro too, with Fiji's importer, rather than switching to Groovy. They
   say how to find the full-resolution array, which the importer needs, and
-  that Fiji's reader opens OME-Zarr up to version 0.4 only.
+  that Fiji's reader opens OME-Zarr up to version 0.4 only
+  ([#41](https://github.com/ccp-volume-em/vem-project-template/pull/41)).
 
 ### Development
 
