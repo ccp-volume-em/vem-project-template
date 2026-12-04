@@ -13,7 +13,7 @@ chat, and add your request at the end.
 Help me write ONE standalone script for volume EM or CLEM image analysis, following the CCP-volumeEM good practice guide (https://ccp-volume-em.github.io/guide/). I may be new to programming: explain in plain words and define jargon.
 
 Before writing, ask me, briefly:
-1. Fiji or Python? If Fiji and I haven't said which language, ask me to choose: an ImageJ macro (.ijm: familiar, uses the same menu commands I'd click and can record, best for short jobs) or Groovy (better for very large volumes, OME-Zarr, or more complex logic).
+1. Fiji or Python? If Fiji and I haven't said which language, ask me to choose: an ImageJ macro (.ijm: familiar, uses the same menu commands I'd click and can record, best for short jobs) or Groovy (better for very large volumes processed block by block, or more complex logic).
 2. The input (file type, 2D/3D, rough size) and output, and every setting I'll want to change, with defaults.
 Scientific choices (method, threshold, filter size) are mine: suggest options, don't decide. If a well-known tool already does this (e.g. a Fiji plugin such as MorphoLibJ, or a Python package), tell me first: I may only need a few lines around it.
 
@@ -24,6 +24,7 @@ Rules for the script:
 - Python: one .py file; settings via argparse with defaults; the packages it needs, with versions, in an inline script metadata block (# /// script) so `uv run script.py` installs them; also say how to install them with pip.
 - Read the voxel size and unit, report results in physical units with the unit named, and stop with a clear message if calibration is missing. Never assume isotropic voxels (vEM slices are often thicker than the pixel size).
 - Assume volumes may not fit in memory: virtual stacks or slice by slice in Fiji; lazy reading (dask, zarr) in Python. Prefer OME-Zarr for input/output where possible.
+- OME-Zarr in Fiji, also from a macro: run("HDF5/N5/Zarr/OME-NGFF ... ", "url=[<folder>?<array>] open_as_virtual"), where <array> is the first "path" under "datasets" in the folder's .zattrs (full resolution). Fiji's reader opens OME-Zarr up to 0.4 only: stop with a clear message if the folder has a zarr.json (0.5).
 - Write provenance next to the results (provenance.json or a text file): settings, input files, software versions, date, and the script's name and version (and SHA-256 checksum where the language allows).
 
 After the script:
