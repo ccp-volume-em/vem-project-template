@@ -31,6 +31,15 @@ Development (tests, CI and developer docs).
   scripting docs, OME-Zarr, image-analysis reporting checklists and the
   image.sc forum
   (`.agents/skills/quick-script/web-chat-prompt.md`, linked from the README).
+- A repository check fails when `README.md`, `START_HERE.md`, `AGENTS.md`,
+  `data/README.md` or the contributing guides name a file the project doesn't
+  have, such as the folder of a part left out at setup or the template's
+  replaced example code. Setup, `parts.py remove` and `update-from-template`
+  point to it, so text about files that aren't there is caught instead of
+  misleading newcomers and AI assistants. Setup also asks for *START_HERE.md*'s
+  introduction and examples to be rewritten for projects that aren't
+  measuring images, such as tools and apps
+  ([#42](https://github.com/ccp-volume-em/vem-project-template/pull/42)).
 
 ### Changed
 
@@ -46,6 +55,13 @@ Development (tests, CI and developer docs).
   doesn't say, using Fiji's menu commands so every line is easy to follow.
   Groovy is still used when asked for, or when the job needs it
   ([#37](https://github.com/ccp-volume-em/vem-project-template/pull/37)).
+
+### Fixed
+
+- Leaving out Fiji scripts or notebooks at setup now also lists the edits
+  to `AGENTS.md` and the *Where things go* table in `CONTRIBUTING.md`, so
+  assistants aren't left with rules for folders the project doesn't have
+  ([#42](https://github.com/ccp-volume-em/vem-project-template/pull/42)).
 
 ### Development
 

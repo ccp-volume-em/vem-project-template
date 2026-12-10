@@ -70,7 +70,8 @@ recommend = """Include it if you use Fiji. Fiji-only projects always include it.
 shapes = ["python", "fiji"]
 files = ["fiji", "tests/test_fiji_scripts.py"]
 edits = [
-    ".github/CONTRIBUTING.md: remove the Fiji scripts section",
+    ".github/CONTRIBUTING.md: remove the Fiji scripts section, and the `fiji/` row of *Where things go* (and \", Python and Fiji\" from the `tests/` row)",
+    "AGENTS.md: remove the Fiji scripts section, the `fiji/` row of *Where things go* (and \", Python and Fiji\" from the `tests/` row), and the `pytest -m fiji` line under Commands",
     "README.md, folder tree: remove the `fiji/` line",
     "START_HERE.md, What's in the project: remove the `fiji/` sentence",
 ]
@@ -87,6 +88,8 @@ shapes = ["python"]
 files = ["notebooks", "tests/test_example_notebook.py"]
 edits = [
     "pyproject.toml: remove the `notebooks` extra, `notebooks` from the `dev` extra, and nbclient, ipykernel and matplotlib (and their comment) from the `test` extra",
+    ".github/CONTRIBUTING.md, Where things go: remove the `notebooks/` row",
+    "AGENTS.md: remove the `notebooks/` row of *Where things go*, the Notebooks bullet under Code, and \"notebooks\" from the list of interfaces in the bullet above it",
     "README.md, folder tree: remove the `notebooks/` line",
     "START_HERE.md, What's in the project: remove the `notebooks/` line",
 ]
