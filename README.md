@@ -19,6 +19,21 @@ One-line description of what this tool does for volume EM / CLEM data.
 
 *Delete this section once your project is set up.*
 
+> [!TIP]
+> **TL;DR**
+>
+> - **One script, in a web chat** (any AI chat in a web browser): copy the
+>   [web-chat prompt](.agents/skills/quick-script/web-chat-prompt.md) into
+>   the chat and add your request.
+> - **One script, with an AI coding assistant** (Claude Code, Copilot,
+>   Cursor, Codex…): say *"Read
+>   https://github.com/ccp-volume-em/vem-project-template and follow its
+>   quick-script skill to write me a script that …"* ([more](#just-one-script)).
+> - **A full project on GitHub:**
+>   [create a repository from this template](https://github.com/new?template_owner=ccp-volume-em&template_name=vem-project-template),
+>   then ask your assistant to run the `start-project` skill
+>   ([steps](#start-a-new-project); new to GitHub? [START_HERE.md](START_HERE.md)).
+
 This is a [CCP-volumeEM](https://ccp-volume-em.github.io/guide/) starting point
 for writing analysis code for volume electron microscopy (vEM) and correlative
 light and electron microscopy (CLEM). It builds in the
