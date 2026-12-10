@@ -7,15 +7,26 @@ then describe what you want the script to do. It's a short version of the
 [`quick-script`](SKILL.md) skill, for Fiji (ImageJ macro or Groovy) or Python.
 
 Click the copy button at the top right of the box, paste it into a new
-chat, and add your request at the end.
+chat, choose a mode and add your request at the end:
+
+- **ASK:** the chat asks its questions once, in one list, then writes the
+  script. Best when you know what you want and can answer quickly.
+- **GUESS:** the chat writes the script straight away, listing each guess
+  it made and why, so you can correct them afterwards. Best for a first
+  draft, or chats that otherwise ask too many questions. Check every guess,
+  especially scientific ones such as thresholds.
 
 ```text
 Help me write ONE standalone script for volume EM or CLEM image analysis, following the CCP-volumeEM good practice guide (https://ccp-volume-em.github.io/guide/). I may be new to programming: explain in plain words and define jargon.
 
-Before writing, ask me, briefly:
-1. Fiji or Python? If Fiji and I haven't said which language, ask me to choose: an ImageJ macro (.ijm: familiar, uses the same menu commands I'd click and can record, best for short jobs) or Groovy (better for very large volumes processed block by block, or more complex logic).
+Things to settle before writing:
+1. Fiji or Python? For Fiji, which language: an ImageJ macro (.ijm: familiar, uses the same menu commands I'd click and can record, best for short jobs) or Groovy (better for very large volumes processed block by block, or more complex logic).
 2. The input (file type, 2D/3D, rough size) and output, and every setting I'll want to change, with defaults.
-Scientific choices (method, threshold, filter size) are mine: suggest options, don't decide. If a well-known tool already does this (e.g. a Fiji plugin such as MorphoLibJ, or a Python package), tell me first: I may only need a few lines around it.
+3. Scientific choices (method, threshold, filter size). These are mine: suggest options and defaults, don't present them as the answer.
+How to settle them depends on the mode I choose at the end:
+- ASK: ask everything you need in ONE short numbered list, then write the script after my reply. Don't ask again unless something is truly blocking.
+- GUESS: don't ask. Make sensible guesses (for Fiji, an ImageJ macro unless the job needs Groovy) and write the script straight away. Above it, list each guess in one line with your reasoning, marking the scientific ones, and tell me which to check or change.
+If a well-known tool already does this (e.g. a Fiji plugin such as MorphoLibJ, or a Python package), say so first: I may only need a few lines around it.
 
 Rules for the script:
 - A header comment: what it does, inputs, outputs, how to run it. Other comments explain why, not what.
@@ -33,6 +44,7 @@ After the script:
 - Remind me not to paste unpublished images, personal data or passwords into this chat.
 - End by saying: this is fine for a one-off job, but if the script grows, is reused or shared, or its results are published, a GitHub repository made from the CCP-volumeEM template (https://github.com/ccp-volume-em/vem-project-template) is more sustainable: history, tests, review, and a citable release. Good practice: https://ccp-volume-em.github.io/guide/software/ ; Fiji scripting: https://imagej.net/scripting/parameters ; questions: https://forum.image.sc/
 
+Mode (keep one): ASK / GUESS
 My request:
 ```
 

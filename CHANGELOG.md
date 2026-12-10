@@ -25,12 +25,16 @@ Development (tests, CI and developer docs).
   ([#35](https://github.com/ccp-volume-em/vem-project-template/pull/35)).
 - A short prompt to paste into a chat assistant in a web browser, which
   can't read GitHub, for one standalone Fiji (ImageJ macro or Groovy) or
-  Python script that follows the same good practice as `quick-script`. It
-  asks the user to choose the Fiji language when they haven't said, and
+  Python script that follows the same good practice as `quick-script`. The
+  user picks a mode: ASK (the chat asks its questions once, including
+  macro or Groovy) or GUESS (it writes the script straight away and lists
+  each guess with its reasoning, for chats that ask too much). The page
   lists where to learn more: the CCP-volumeEM guide, Fiji and Python
   scripting docs, OME-Zarr, image-analysis reporting checklists and the
   image.sc forum
-  (`.agents/skills/quick-script/web-chat-prompt.md`, linked from the README).
+  (`.agents/skills/quick-script/web-chat-prompt.md`, linked from the README;
+  [#39](https://github.com/ccp-volume-em/vem-project-template/pull/39),
+  [#43](https://github.com/ccp-volume-em/vem-project-template/pull/43)).
 - A repository check fails when `README.md`, `START_HERE.md`, `AGENTS.md`,
   `data/README.md` or the contributing guides name a file the project doesn't
   have, such as the folder of a part left out at setup or the template's
