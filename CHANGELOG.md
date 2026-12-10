@@ -44,6 +44,10 @@ Development (tests, CI and developer docs).
   introduction and examples to be rewritten for projects that aren't
   measuring images, such as tools and apps
   ([#42](https://github.com/ccp-volume-em/vem-project-template/pull/42)).
+- A TL;DR at the top of the template's README links straight to the three
+  ways in: the web-chat prompt for one script, the prompt for an AI coding
+  assistant, and creating a repository from the template
+  ([#44](https://github.com/ccp-volume-em/vem-project-template/pull/44)).
 
 ### Changed
 
