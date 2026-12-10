@@ -129,3 +129,87 @@ def test_zenodo_record_describes_the_template():
     assert "vem-project" not in record["title"]
     assert record["creators"]
     assert all(c.get("name") and "Surname" not in c["name"] for c in record["creators"])
+
+
+# Pages a newcomer or an AI assistant reads to learn how the project is laid out.
+GUIDE_PAGES = [
+    "README.md",
+    "START_HERE.md",
+    "AGENTS.md",
+    "data/README.md",
+    ".github/CONTRIBUTING.md",
+    ".github/REVIEWING.md",
+]
+CODE_EXTENSIONS = (".py", ".md", ".groovy", ".ijm", ".ipynb", ".yml", ".yaml", ".toml", ".sh")
+# Folders that are never in git, so files named in them aren't leftovers.
+NEVER_IN_GIT = ("data/", "results/", ".git/")
+# Written by `check_template.py --init`, so it's in every project but not the template.
+WRITTEN_AT_SETUP = {".github/template.json"}
+
+
+def _parts():
+    return tomllib.loads((ROOT / ".github" / "template-parts.toml").read_text())["parts"]
+
+
+def _named_paths(text):
+    """Repository paths written as inline code, e.g. `notebooks/` or `measure.py`."""
+    text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    for number, line in enumerate(text.splitlines(), 1):
+        for code in re.findall(r"`([^`\n]+)`", line):
+            if re.fullmatch(r"\.?\w[\w-]*(?:/[\w.-]+)*/?|[\w.-]+\.\w+", code):
+                yield number, code
+
+
+def test_files_named_in_guide_pages_exist():
+    # Setup leaves out optional parts and replaces the example code, and text
+    # about them is easy to miss. An assistant reading AGENTS.md would then
+    # follow rules for files the project doesn't have.
+    part_folders = {f + "/" for part in _parts().values() for f in part["files"]}
+    names = {p.name for p in ROOT.rglob("*") if not {".git", ".venv"} & set(p.parts)}
+    missing = []
+    for page in GUIDE_PAGES:
+        if not (ROOT / page).exists():
+            continue
+        for number, path in _named_paths((ROOT / page).read_text(encoding="utf-8")):
+            if path in WRITTEN_AT_SETUP or path.startswith(NEVER_IN_GIT):
+                continue
+            if "/" not in path:
+                # A bare file name: the example code, e.g. `measure.py`, not
+                # an extension such as `.ijm`.
+                gone = (
+                    not path.startswith(".")
+                    and path.endswith(CODE_EXTENSIONS)
+                    and path not in names
+                )
+            elif path.count("/") == 1 and path.endswith("/"):
+                # A one-level folder could be a subfolder (`tools/`); check only
+                # the optional parts' own folders.
+                gone = path in part_folders and not (ROOT / path).exists()
+            elif re.fullmatch(r"[\w-]+/[\w.-]+", path) and "." not in path:
+                continue  # a GitHub owner/repo, e.g. `ccp-volume-em/vem-project`
+            else:
+                gone = not (ROOT / path).exists()
+            if gone:
+                missing.append(f"{page}:{number}: {path}")
+    assert not missing, (
+        "These pages name files the project doesn't have, probably text from the "
+        "template about a part that was left out or example code that was replaced. "
+        "Rewrite or remove the text:\n" + "\n".join(missing)
+    )
+
+
+def test_named_paths_picks_out_repository_paths():
+    text = (
+        "Edit `src/pkg/io.py` and `measure.py`, see `notebooks/` and `.github/x.md`.\n"
+        "Run `pytest -m fiji` in `ccp-volume-em/vem-project`.\n"
+        "```\n`ignored.py` in a code block\n```\n"
+        "Version `1.2.0`, option `--help`.\n"
+    )
+    assert list(_named_paths(text)) == [
+        (1, "src/pkg/io.py"),
+        (1, "measure.py"),
+        (1, "notebooks/"),
+        (1, ".github/x.md"),
+        (2, "ccp-volume-em/vem-project"),
+        (4, "1.2.0"),
+    ]

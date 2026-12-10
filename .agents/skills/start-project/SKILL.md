@@ -114,12 +114,25 @@ Create a branch `setup-project`. Then:
    text from <https://choosealicense.com>, and update `license` in
    `pyproject.toml` and `CITATION.cff` with its SPDX identifier.
 7. **AGENTS.md:** fill in *About this project*.
-8. **START_HERE.md:** keep it for future collaborators, but rewrite *Your
-   first session* for joining this project rather than copying the template:
-   how to get access (and from whom), opening the repository in an AI
-   assistant, and a first thing to say, such as "Read `AGENTS.md` and
-   `START_HERE.md`, then explain what this project does and how it's
-   organised." Name the project's reviewers, if any, in *What you need*.
+8. **START_HERE.md:** keep it for future collaborators, but make it about
+   this project, not the template:
+   - *What is this?*: say what the project is, in a sentence or two. If
+     its users and its contributors are different people (e.g. a tool or
+     app that others install), say the page is for contributors and link
+     the users' guide.
+   - *Your first session*: rewrite it for joining this project rather than
+     copying the template: how to get access (and from whom), opening the
+     repository in an AI assistant, and a first thing to say, such as "Read
+     `AGENTS.md` and `START_HERE.md`, then explain what this project does
+     and how it's organised."
+   - Name the project's reviewers, if any, in *What you need*.
+   - If the example code was replaced, or the project isn't measuring
+     things in images (a tool, app or plugin, say), replace the examples
+     about the template's measurement code in *Things you can say*,
+     *Before you merge* and the golden rules (`measure.py`, surface areas,
+     a 50 nm threshold, "the right answer") with examples from this
+     project. Do the same in `data/README.md`, which should say where this
+     project's data are, if it has any.
 9. **Example code, by shape.** Never touch `tests/repository/` (the
    template's checks), `.github/tools/` or `docs/decisions.md`.
    - **Python, keeping the example as a starting point:** rename it (step 3)
@@ -171,6 +184,10 @@ Create a branch `setup-project`. Then:
 Then check nothing was missed (`git grep -n -i "vem.project\|Your Name\|you@example"`;
 the only matches left should be links to `vem-project-template`, and
 `git grep -n "template-status\|template-example"` should find nothing).
+Run `pytest tests/repository/test_project_files.py`: it fails if `README.md`,
+`START_HERE.md`, `AGENTS.md`, `data/README.md` or the contributing guides
+still name a file the project doesn't have, such as a left-out part's folder
+or the replaced example code. Rewrite or remove each line it lists.
 The package's name has changed, so make a fresh virtual environment and
 install again (`python -m pip install -e ".[dev]"`). Then run `pytest` and
 `ruff check .`. Commit in logical steps, open a PR, and ask the reviewer they

@@ -74,6 +74,11 @@ them separately.
 1. Install and run everything: `python -m pip install -e ".[dev]"`, then
    `pre-commit install`, `pytest`, `ruff check .`. Fix anything the update
    broke, and say what.
+   A new repository check may fail on text the project already had, e.g.
+   `test_files_named_in_guide_pages_exist`, which lists lines that name
+   files the project doesn't have. These are leftovers from setup, not
+   something the update broke: show the user each line and rewrite it for
+   the project, or remove it, rather than weakening the check.
 2. Record the new template version:
    `GITHUB_TOKEN=$(gh auth token) python .github/tools/check_template.py --record`.
 3. Add a `CHANGELOG.md` entry under `[Unreleased]` → `Development`, e.g.

@@ -136,6 +136,10 @@ def remove(root: Path, name: str) -> None:
     set_left_out(root, name, part, left_out=True)
     print(f"Recorded {name} as left out in {RECORD} and AGENTS.md.")
     print_edits(part, adding=False)
+    print(
+        "\nThen run `pytest tests/repository/test_project_files.py`: it lists any "
+        "lines that still name the part's files."
+    )
 
 
 def project_names(root: Path) -> dict[str, str]:
