@@ -52,14 +52,25 @@ apply to a single file just as to a project:
     **ImageJ macro** (`.ijm`). It's what most Fiji users know, and for a
     one-off job it's usually the shortest and easiest to read. Write Groovy
     when they ask for it, or when the job needs something the macro
-    language can't do well (e.g. reading OME-Zarr, or working block by
-    block on a volume too big for memory): then say why. If you can ask,
+    language can't do well (e.g. working block by block on a volume too
+    big for memory, or complex logic): then say why. If you can ask,
     check the language in step 1; if you can't, follow these defaults and
     say which you chose.
   - **Use Fiji's menu commands** (`run("Gaussian Blur...", "sigma=2")`,
     `setAutoThreshold("Otsu dark")`), the same steps the user would click
     through and could record with *Plugins › Macros › Record*, rather than
     Fiji's internal Java classes. The user can then follow every line.
+  - **OME-Zarr in a macro:** open it as a virtual stack with Fiji's
+    importer (*File › Import › HDF5/N5/Zarr/OME-NGFF*):
+    `run("HDF5/N5/Zarr/OME-NGFF ... ", "url=[<folder>?<array>] open_as_virtual")`.
+    The voxel size and unit come through. The importer opens one array,
+    not the multiscale group, and fails with "not a dataset" on the group
+    itself: `<array>` is the first `path` under `datasets` in the
+    folder's `.zattrs` (the full resolution, e.g. `0` or `scale0/image`).
+    The macro language has no JSON reader, so find it with `indexOf`.
+    Fiji's Zarr reader (n5-zarr 1.x) reads OME-Zarr up to 0.4 (Zarr v2)
+    only: if the folder has a `zarr.json` (0.5, Zarr v3), stop with a
+    clear message saying so.
   - **Provenance in a macro:** the macro language can't compute a checksum,
     so write a small text or JSON file with the settings, input,
     `getVersion()`, the date, and the script's file name and version (a
@@ -84,7 +95,8 @@ general-purpose tool.
 
 - If you can run it, run it on a small synthetic image whose answer can be
   worked out by hand, and show the user the result next to the expected
-  answer.
+  answer. For Fiji, run it headless (see `fiji/README.md`, including the
+  `--main-class` form some launchers need).
 - Either way, give the user one simple check they can do themselves (e.g.
   "this box is 100 × 100 × 50 voxels of 10 × 10 × 20 nm, so 1 µm on each
   side, and its volume should be 1 µm³"), and ask them to run it once on
