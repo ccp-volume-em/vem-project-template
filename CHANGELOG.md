@@ -42,7 +42,8 @@ Development (tests, CI and developer docs).
   and the image.sc forum
   (`.agents/skills/quick-script/web-chat-prompt.md`, linked from the README;
   [#39](https://github.com/ccp-volume-em/vem-project-template/pull/39),
-  [#43](https://github.com/ccp-volume-em/vem-project-template/pull/43)).
+  [#43](https://github.com/ccp-volume-em/vem-project-template/pull/43),
+  [#49](https://github.com/ccp-volume-em/vem-project-template/pull/49)).
 - A repository check fails when `README.md`, `START_HERE.md`, `AGENTS.md`,
   `data/README.md` or the contributing guides name a file the project doesn't
   have, such as the folder of a part left out at setup or the template's
