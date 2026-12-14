@@ -14,7 +14,8 @@ Development (tests, CI and developer docs).
 - A *Use the template* page on the template's website, with short
   instructions for its three ways in: one script from a web chat (with the
   prompt and a copy button), one script with an AI coding assistant, and a
-  new repository. New projects don't get it: setup deletes it.
+  new repository. New projects don't get it: setup deletes it
+  ([#45](https://github.com/ccp-volume-em/vem-project-template/pull/45)).
 
 - The `find-existing-tools` skill searches for tools that already do what
   the user wants (Fiji, napari, Python packages, pretrained models) and
