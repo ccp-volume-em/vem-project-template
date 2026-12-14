@@ -7,6 +7,13 @@
 > [issue](https://github.com/ccp-volume-em/vem-project-template/issues).
 <!-- template-status:end -->
 
+<!-- template-guide:start -->
+> [!NOTE]
+> **How to use this template:** one script from a web chat, one script with
+> an AI coding assistant, or a new repository. See the short
+> [instructions on the website](https://ccp-volume-em.github.io/vem-project-template/template/).
+<!-- template-guide:end -->
+
 # vem-project
 
 [![Tests](https://github.com/ccp-volume-em/vem-project-template/actions/workflows/tests.yml/badge.svg)](https://github.com/ccp-volume-em/vem-project-template/actions/workflows/tests.yml)
