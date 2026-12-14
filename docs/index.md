@@ -10,10 +10,8 @@
     tool, not how to use the template. Each project made from the template
     rewrites them for its own software.
 
-    **To start a project from the template**, read its
-    [README](https://github.com/ccp-volume-em/vem-project-template#readme)
-    and, if you're new to coding or GitHub,
-    [START_HERE](https://github.com/ccp-volume-em/vem-project-template/blob/main/START_HERE.md).
+    **To use the template**, for one script or a whole project, see
+    [Use the template](template.md).
 
 !!! warning "Work in progress"
 

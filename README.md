@@ -20,7 +20,7 @@ One-line description of what this tool does for volume EM / CLEM data.
 *Delete this section once your project is set up.*
 
 > [!TIP]
-> **TL;DR**
+> **TL;DR** (also as a [web page](https://ccp-volume-em.github.io/vem-project-template/template/))
 >
 > - **One script, in a web chat** (any AI chat in a web browser): copy the
 >   [web-chat prompt](.agents/skills/quick-script/web-chat-prompt.md) into

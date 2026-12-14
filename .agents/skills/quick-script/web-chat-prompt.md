@@ -16,6 +16,9 @@ chat, choose a mode and add your request at the end:
   draft, or chats that otherwise ask too many questions. Check every guess,
   especially scientific ones such as thresholds.
 
+<!-- The prompt, between the --8<-- markers, also appears on the template's
+website (docs/template.md), so it's written only once. -->
+<!-- --8<-- [start:prompt] -->
 ```text
 Help me write ONE standalone script for volume EM or CLEM image analysis, following the CCP-volumeEM good practice guide (https://ccp-volume-em.github.io/guide/). I may be new to programming: explain in plain words and define jargon.
 
@@ -47,6 +50,7 @@ After the script:
 Mode (keep one): ASK / GUESS
 My request:
 ```
+<!-- --8<-- [end:prompt] -->
 
 ## Where to learn more
 
