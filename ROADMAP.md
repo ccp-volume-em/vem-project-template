@@ -10,7 +10,8 @@ What's left to do, most important first. Finished work moves to
       add the concept DOI and badge to the README's *Citing the template*
       ([#31](https://github.com/ccp-volume-em/vem-project-template/pull/31)).
 - [ ] Once testing is finished, remove the work-in-progress notices from
-      `README.md`, `START_HERE.md` and `docs/index.md`, the matching step
+      `README.md`, `START_HERE.md`, `docs/index.md` and `docs/template.md`
+      (the website's *Use the template* page), the matching step
       in the `start-project` skill, and the "Work in progress, being tested"
       prefix on the repository's description (a GitHub setting)
       ([#18](https://github.com/ccp-volume-em/vem-project-template/pull/18)).
