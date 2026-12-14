@@ -31,7 +31,7 @@ One-line description of what this tool does for volume EM / CLEM data.
 >
 > - **One script, in a web chat** (any AI chat in a web browser): copy the
 >   [web-chat prompt](.agents/skills/quick-script/web-chat-prompt.md) into
->   the chat and add your request.
+>   the chat and send it, then describe your script in a new message.
 > - **One script, with an AI coding assistant** (Claude Code, Copilot,
 >   Cursor, Codex…): say *"Read
 >   https://github.com/ccp-volume-em/vem-project-template and follow its
@@ -97,11 +97,12 @@ script that follows the same good practice, and reminds you that a full
 repository is more sustainable once the script grows, is shared, or its
 results are published.
 
-Using a chat assistant in a web browser, which can't read GitHub? Copy the
-short prompt in
-[`web-chat-prompt.md`](.agents/skills/quick-script/web-chat-prompt.md) into
-the chat instead. It covers standalone Fiji (ImageJ macro or Groovy) and
-Python scripts, and lists where to learn more about good practice.
+Using a chat assistant in a web browser, which can't read GitHub? Send it
+the short prompt in
+[`web-chat-prompt.md`](.agents/skills/quick-script/web-chat-prompt.md)
+instead, then describe the script in your next message. It covers
+standalone Fiji (ImageJ macro or Groovy) and Python scripts, and lists where
+to learn more about good practice.
 
 ### What's in the box
 

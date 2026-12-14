@@ -33,12 +33,13 @@ Development (tests, CI and developer docs).
 - A short prompt to paste into a chat assistant in a web browser, which
   can't read GitHub, for one standalone Fiji (ImageJ macro or Groovy) or
   Python script that follows the same good practice as `quick-script`. The
-  user picks a mode: ASK (the chat asks its questions once, including
-  macro or Groovy) or GUESS (it writes the script straight away and lists
-  each guess with its reasoning, for chats that ask too much). The page
-  lists where to learn more: the CCP-volumeEM guide, Fiji and Python
-  scripting docs, OME-Zarr, image-analysis reporting checklists and the
-  image.sc forum
+  user sends the prompt, then describes the script in a second message,
+  starting with a mode: ASK (the chat asks its questions once, including
+  macro or Groovy; the default) or GUESS (it writes the script straight
+  away and lists each guess with its reasoning, for chats that ask too
+  much). The page lists where to learn more: the CCP-volumeEM guide, Fiji
+  and Python scripting docs, OME-Zarr, image-analysis reporting checklists
+  and the image.sc forum
   (`.agents/skills/quick-script/web-chat-prompt.md`, linked from the README;
   [#39](https://github.com/ccp-volume-em/vem-project-template/pull/39),
   [#43](https://github.com/ccp-volume-em/vem-project-template/pull/43)).
