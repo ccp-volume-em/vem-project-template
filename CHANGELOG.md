@@ -61,7 +61,7 @@ Development (tests, CI and developer docs).
 - Pull requests run the tests on macOS and Windows with the newest Python
   only (Linux still tests every supported version), so they don't wait in
   GitHub's queue for macOS machines. Pushes to `main` still test every
-  combination.
+  combination ([#47](https://github.com/ccp-volume-em/vem-project-template/pull/47)).
 
 - Fiji scripts take their inputs as Script Parameters in every language,
   including ImageJ macros, never through a hand-built dialog such as the
