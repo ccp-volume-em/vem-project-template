@@ -8,6 +8,7 @@ repo_url: https://github.com/ccp-volume-em/vem-project-template
 repo_name: vem-project-template
 
 nav:
+  - Use the template: template.md  # only in the template
   - Home: index.md
   - Getting started: getting-started.md
   - Usage: usage.md

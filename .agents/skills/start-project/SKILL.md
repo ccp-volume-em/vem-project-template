@@ -102,12 +102,16 @@ Create a branch `setup-project`. Then:
 5. **Descriptions and authors:** `pyproject.toml` (`description`, `authors`),
    `CITATION.cff` (`title`, `abstract`, `authors`), `LICENSE` (copyright line),
    `README.md` (title, description; remove the *About this template* section,
-   and the template's status notice between the `template-status` markers),
+   the template's status notice between the `template-status` markers, and
+   the link to the template's instructions between the `template-guide`
+   markers),
    and the same status notice at the top of `START_HERE.md`.
    If the site is kept: `docs/index.md` (the same status notice) and
    `mkdocs.yml` (`site_name`). Always delete `overrides/`, and the
    `custom_dir` line in `mkdocs.yml` if there is one: they add the banner
-   saying the site is the template's example. Always delete `.zenodo.json`
+   saying the site is the template's example. Always delete
+   `docs/template.md`, and its line in `mkdocs.yml`'s `nav` if there is one:
+   it's the template's guide to using the template. Always delete `.zenodo.json`
    too: it describes the template for Zenodo, and would replace the
    project's own `CITATION.cff` there.
 6. **Licence:** if they chose another, replace `LICENSE` with the unmodified
@@ -183,7 +187,8 @@ Create a branch `setup-project`. Then:
 
 Then check nothing was missed (`git grep -n -i "vem.project\|Your Name\|you@example"`;
 the only matches left should be links to `vem-project-template`, and
-`git grep -n "template-status\|template-example"` should find nothing).
+`git grep -n "template-status\|template-guide\|template-example"` should find
+nothing).
 Run `pytest tests/repository/test_project_files.py`: it fails if `README.md`,
 `START_HERE.md`, `AGENTS.md`, `data/README.md` or the contributing guides
 still name a file the project doesn't have, such as a left-out part's folder
