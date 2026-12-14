@@ -3,6 +3,12 @@
 <!-- Only in the template: start-project deletes this page and its line in
 mkdocs.yml. -->
 
+<!-- Wrap long lines in this page's code boxes, so the prompt scrolls only
+up and down. Kept here, not in mkdocs.yml, so projects don't inherit it. -->
+<style>
+  .md-typeset pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+
 The [CCP-volumeEM project template](https://github.com/ccp-volume-em/vem-project-template)
 helps you write image analysis code for volume EM and CLEM that follows the
 [CCP-volumeEM good practice guide](https://ccp-volume-em.github.io/guide/).
