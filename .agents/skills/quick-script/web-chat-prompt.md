@@ -2,12 +2,18 @@
 
 Chat assistants in a web browser (ChatGPT, Claude.ai, Copilot, Gemini, …)
 often can't read GitHub, and this template's files are too long to paste in.
-For a single standalone script, copy the prompt below into the chat instead,
-then describe what you want the script to do. It's a short version of the
+For a single standalone script, send the prompt below to the chat instead,
+then describe what you want the script to do in your next message. It's a short version of the
 [`quick-script`](SKILL.md) skill, for Fiji (ImageJ macro or Groovy) or Python.
 
-Click the copy button at the top right of the box, paste it into a new
-chat, choose a mode and add your request at the end:
+1. Click the copy button at the top right of the box.
+2. Paste it into a new chat and send it, as it is. The chat replies that
+   it's ready.
+3. In a new message, say what the script should do, starting with a mode,
+   e.g. *"GUESS: measure the volume of each labelled object in my
+   segmentation."* Without a mode, the chat uses ASK.
+
+The modes:
 
 - **ASK:** the chat asks its questions once, in one list, then writes the
   script. Best when you know what you want and can answer quickly.
@@ -26,7 +32,7 @@ Things to settle before writing:
 1. Fiji or Python? For Fiji, which language: an ImageJ macro (.ijm: familiar, uses the same menu commands I'd click and can record, best for short jobs) or Groovy (better for very large volumes processed block by block, or more complex logic).
 2. The input (file type, 2D/3D, rough size) and output, and every setting I'll want to change, with defaults.
 3. Scientific choices (method, threshold, filter size). These are mine: suggest options and defaults, don't present them as the answer.
-How to settle them depends on the mode I choose at the end:
+How to settle them depends on the mode I choose in my next message (ASK if I don't say):
 - ASK: ask everything you need in ONE short numbered list, then write the script after my reply. Don't ask again unless something is truly blocking.
 - GUESS: don't ask. Make sensible guesses (for Fiji, an ImageJ macro unless the job needs Groovy) and write the script straight away. Above it, list each guess in one line with your reasoning, marking the scientific ones, and tell me which to check or change.
 If a well-known tool already does this (e.g. a Fiji plugin such as MorphoLibJ, or a Python package), say so first: I may only need a few lines around it.
@@ -47,8 +53,7 @@ After the script:
 - Remind me not to paste unpublished images, personal data or passwords into this chat.
 - End by saying: this is fine for a one-off job, but if the script grows, is reused or shared, or its results are published, a GitHub repository made from the CCP-volumeEM template (https://github.com/ccp-volume-em/vem-project-template) is more sustainable: history, tests, review, and a citable release. Good practice: https://ccp-volume-em.github.io/guide/software/ ; Fiji scripting: https://imagej.net/scripting/parameters ; questions: https://forum.image.sc/
 
-Mode (keep one): ASK / GUESS
-My request:
+For now, reply with ONE short line: say you're ready, and ask what the script should do and whether I want ASK or GUESS. Write nothing else until my next message.
 ```
 <!-- --8<-- [end:prompt] -->
 

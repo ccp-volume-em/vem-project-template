@@ -31,10 +31,16 @@ You can use it in three ways. Choose the one that fits.
 For one script, written in a chat in your web browser.
 
 1. Copy the prompt below: click the copy button at its top right.
-2. Paste it into a new chat.
-3. At the end, keep one mode, **ASK** (the chat asks its questions first) or
-   **GUESS** (it writes the script straight away and lists its guesses), and
-   describe what the script should do.
+2. Paste it into a new chat and send it, as it is. The chat replies that
+   it's ready.
+3. In a new message, say what the script should do, starting with a mode:
+    - **ASK:** the chat asks its questions first, then writes the script.
+    - **GUESS:** it writes the script straight away and lists its guesses,
+      for you to check.
+
+    For example: *"GUESS: measure the volume of each labelled object in my
+    segmentation."* Without a mode, the chat uses ASK.
+
 4. Run the small test it gives you, and check one real result by eye.
 
 --8<-- ".agents/skills/quick-script/web-chat-prompt.md:prompt"
