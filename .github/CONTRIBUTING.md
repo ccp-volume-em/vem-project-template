@@ -201,7 +201,9 @@ FIJI=/path/to/Fiji.app/fiji pytest -m fiji
 
 ## Tests
 
-- Run `pytest` before every commit. CI runs it on Linux, macOS and Windows.
+- Run `pytest` before every commit. CI runs it on Linux, macOS and
+  Windows: on a pull request, macOS and Windows use only the newest
+  Python, to keep it quick; on `main`, every supported version.
 - Every new feature and bug fix needs a test.
 - Work out expected values independently (e.g. by hand from a small synthetic
   volume), not by running the code and copying the result. This matters most
