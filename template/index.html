@@ -686,11 +686,21 @@ Please tell us what works and what doesn't in the
 <p>For one script, written in a chat in your web browser.</p>
 <ol>
 <li>Copy the prompt below: click the copy button at its top right.</li>
-<li>Paste it into a new chat.</li>
-<li>At the end, keep one mode, <strong>ASK</strong> (the chat asks its questions first) or
-   <strong>GUESS</strong> (it writes the script straight away and lists its guesses), and
-   describe what the script should do.</li>
-<li>Run the small test it gives you, and check one real result by eye.</li>
+<li>Paste it into a new chat and send it, as it is. The chat replies that
+   it's ready.</li>
+<li>
+<p>In a new message, say what the script should do, starting with a mode:</p>
+<ul>
+<li><strong>ASK:</strong> the chat asks its questions first, then writes the script.</li>
+<li><strong>GUESS:</strong> it writes the script straight away and lists its guesses,
+  for you to check.</li>
+</ul>
+<p>For example: <em>"GUESS: measure the volume of each labelled object in my
+segmentation."</em> Without a mode, the chat uses ASK.</p>
+</li>
+<li>
+<p>Run the small test it gives you, and check one real result by eye.</p>
+</li>
 </ol>
 <div class="highlight"><pre><span></span><code>Help me write ONE standalone script for volume EM or CLEM image analysis, following the CCP-volumeEM good practice guide (https://ccp-volume-em.github.io/guide/). I may be new to programming: explain in plain words and define jargon.
 
@@ -698,7 +708,7 @@ Things to settle before writing:
 1. Fiji or Python? For Fiji, which language: an ImageJ macro (.ijm: familiar, uses the same menu commands I'd click and can record, best for short jobs) or Groovy (better for very large volumes processed block by block, or more complex logic).
 2. The input (file type, 2D/3D, rough size) and output, and every setting I'll want to change, with defaults.
 3. Scientific choices (method, threshold, filter size). These are mine: suggest options and defaults, don't present them as the answer.
-How to settle them depends on the mode I choose at the end:
+How to settle them depends on the mode I choose in my next message (ASK if I don't say):
 - ASK: ask everything you need in ONE short numbered list, then write the script after my reply. Don't ask again unless something is truly blocking.
 - GUESS: don't ask. Make sensible guesses (for Fiji, an ImageJ macro unless the job needs Groovy) and write the script straight away. Above it, list each guess in one line with your reasoning, marking the scientific ones, and tell me which to check or change.
 If a well-known tool already does this (e.g. a Fiji plugin such as MorphoLibJ, or a Python package), say so first: I may only need a few lines around it.
@@ -719,8 +729,7 @@ After the script:
 - Remind me not to paste unpublished images, personal data or passwords into this chat.
 - End by saying: this is fine for a one-off job, but if the script grows, is reused or shared, or its results are published, a GitHub repository made from the CCP-volumeEM template (https://github.com/ccp-volume-em/vem-project-template) is more sustainable: history, tests, review, and a citable release. Good practice: https://ccp-volume-em.github.io/guide/software/ ; Fiji scripting: https://imagej.net/scripting/parameters ; questions: https://forum.image.sc/
 
-Mode (keep one): ASK / GUESS
-My request:
+For now, reply with ONE short line: say you're ready, and ask what the script should do and whether I want ASK or GUESS. Write nothing else until my next message.
 </code></pre></div>
 <p>Don't paste unpublished images, personal data or passwords into a chat.</p>
 <h2 id="simple-script">Simple script</h2>
